@@ -1,0 +1,301 @@
+/* ════════════════════════════════════════════════
+   CSS Design Variables
+   ════════════════════════════════════════════════ */
+:root {
+	--parchment: #f0e8d6;
+	--parchment-stripe: #e6dac5;
+	--ink-black: #14100a;
+	--ink-dark: #2a1d0e;
+	--ink-mid: #4a3a22;
+	--gold: #b8882e;
+	--gold-light: #d4a84a;
+	--red-main: #c0392b;
+	--green-hit: #1e6e40;
+	--red-miss: #8b1a0e;
+	--gold-pending: #9e6d10;
+	--border-cell: rgba(184, 136, 46, 0.28);
+	--grid-columns: 72px 1fr 82px 62px;
+}
+
+/* ════════════════════════════════════════════════
+   Global Reset
+   ════════════════════════════════════════════════ */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	background: #c8bda4;
+	font-family: "Noto Serif SC", "Source Han Serif CN", "STSong", "SimSun",
+		"宋体", serif;
+	display: flex;
+	justify-content: center;
+	min-height: 100vh;
+}
+
+/* ════════════════════════════════════════════════
+   Page Container
+   ════════════════════════════════════════════════ */
+.page-wrapper {
+	width: 100%;
+	max-width: 480px;
+	background: var(--parchment);
+	box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+}
+
+/* ════════════════════════════════════════════════
+   Shared Banner (header & footer)
+   ════════════════════════════════════════════════ */
+.banner {
+	width: 100%;
+	line-height: 0;
+}
+.banner img {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+
+/* ════════════════════════════════════════════════
+   Table Section
+   ════════════════════════════════════════════════ */
+.table-section {
+	border-left: 2px solid var(--gold);
+	border-right: 2px solid var(--gold);
+	border-bottom: 2px solid var(--gold);
+	position: relative;
+	background: repeating-linear-gradient(
+			0deg,
+			transparent,
+			transparent 33px,
+			rgba(184, 136, 46, 0.06) 33px,
+			rgba(184, 136, 46, 0.06) 34px
+		),
+		var(--parchment);
+}
+
+/* Corner ornaments */
+.corner-ornament {
+	position: absolute;
+	width: 16px;
+	height: 16px;
+	z-index: 5;
+}
+.corner-ornament::before,
+.corner-ornament::after {
+	content: "";
+	position: absolute;
+	background: var(--gold);
+}
+.corner-ornament::before {
+	width: 100%;
+	height: 2px;
+	top: 0;
+	left: 0;
+}
+.corner-ornament::after {
+	width: 2px;
+	height: 100%;
+	top: 0;
+	left: 0;
+}
+
+.co-tl {
+	top: -2px;
+	left: -2px;
+}
+.co-tr {
+	top: -2px;
+	right: -2px;
+	transform: scaleX(-1);
+}
+.co-bl {
+	bottom: -2px;
+	left: -2px;
+	transform: scaleY(-1);
+}
+.co-br {
+	bottom: -2px;
+	right: -2px;
+	transform: scale(-1);
+}
+
+/* ════════════════════════════════════════════════
+   Shared Grid Row (header & data rows)
+   ════════════════════════════════════════════════ */
+.grid-row {
+	display: grid;
+	grid-template-columns: var(--grid-columns);
+}
+
+/* ════════════════════════════════════════════════
+   Table Header
+   ════════════════════════════════════════════════ */
+.table-header {
+	background: var(--ink-black);
+	border-bottom: 2px solid var(--gold);
+}
+
+.th {
+	padding: 11px 5px;
+	text-align: center;
+	color: #f0e8d6;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 2px;
+	border-right: 1px solid rgba(184, 136, 46, 0.35);
+}
+
+/* ════════════════════════════════════════════════
+   Table Body — Data Rows
+   ════════════════════════════════════════════════ */
+.tr {
+	border-bottom: 1px solid var(--border-cell);
+	animation: rowIn 0.3s ease both;
+}
+
+.tr:nth-child(odd) {
+	background: var(--parchment);
+}
+.tr:nth-child(even) {
+	background: var(--parchment-stripe);
+}
+.tr:hover {
+	background: rgba(184, 136, 46, 0.13);
+}
+.tr:last-child {
+	border-bottom: none;
+}
+
+/* Shared last-child rule for header and data cells */
+.th:last-child,
+.td:last-child {
+	border-right: none;
+}
+
+/* Common cell styles */
+.td {
+	padding: 9px 7px;
+	font-size: 12px;
+	color: var(--ink-dark);
+	border-right: 1px solid var(--border-cell);
+	display: flex;
+	align-items: center;
+	min-height: 36px;
+	line-height: 1.55;
+}
+
+/* Date column */
+.td-date {
+	justify-content: center;
+	font-weight: 700;
+	font-size: 12px;
+	color: var(--ink-black);
+	letter-spacing: 0.3px;
+}
+
+/* Analysis column */
+.td-analysis {
+	color: var(--ink-black);
+	font-size: 13px;
+	font-weight: 700;
+}
+
+/* Prize column */
+.td-prize {
+	justify-content: center;
+	font-weight: 700;
+	color: var(--red-main);
+	font-size: 14px;
+}
+
+/* Result column */
+.td-result {
+	justify-content: center;
+	font-size: 14px;
+	font-weight: 700;
+}
+
+/* Result states */
+.td-result.hit {
+	color: var(--green-hit);
+}
+.td-result.miss {
+	color: var(--red-miss);
+}
+.td-result.pending {
+	color: var(--gold-pending);
+}
+
+/* ════════════════════════════════════════════════
+   Row Fade-in Animation
+   ════════════════════════════════════════════════ */
+@keyframes rowIn {
+	from {
+		opacity: 0;
+		transform: translateX(-5px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+/* ════════════════════════════════════════════════
+   Loading / Error States
+   ════════════════════════════════════════════════ */
+.state-loading,
+.state-error {
+	text-align: center;
+	padding: 36px 16px;
+	font-size: 13px;
+	letter-spacing: 2px;
+}
+
+.state-loading {
+	color: var(--ink-mid);
+}
+
+.state-loading::after {
+	content: "";
+	display: inline-block;
+	width: 13px;
+	height: 13px;
+	border: 2px solid var(--gold);
+	border-top-color: transparent;
+	border-radius: 50%;
+	animation: spin 0.7s linear infinite;
+	vertical-align: middle;
+	margin-left: 8px;
+}
+
+.state-error {
+	color: var(--red-main);
+	line-height: 1.8;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* ════════════════════════════════════════════════
+   Small Screen Adaptation (< 360px)
+   ════════════════════════════════════════════════ */
+@media (max-width: 360px) {
+	:root {
+		--grid-columns: 60px 1fr 72px 56px;
+	}
+	.td-prize {
+		font-size: 13px;
+	}
+	.th {
+		font-size: 12px;
+		letter-spacing: 1px;
+	}
+}
